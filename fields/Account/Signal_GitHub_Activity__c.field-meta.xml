@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_GitHub_Activity__c</fullName>
+    <description>Code repository activity data from GitHub/GitLab including commit frequency, repository engagement, and technology stack indicators. Signals product development velocity and technical maturity.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Code repository activity data from GitHub/GitLab including commit frequency, repository engagement, and technology stack indicators.</inlineHelpText>
+    <label>GitHub Activity Intelligence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_LinkedIn_Growth_Rate__c</fullName>
+    <description>Year-over-year growth in employee headcount derived from LinkedIn Sales Navigator.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Year-over-year growth in employee headcount derived from LinkedIn Sales Navigator.</inlineHelpText>
+    <label>LinkedIn Headcount Growth (YoY)</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

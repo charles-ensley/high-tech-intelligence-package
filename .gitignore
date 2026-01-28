@@ -1,0 +1,32 @@
+# Salesforce
+.sfdx/
+.sf/
+**/__pycache__/
+**/*.pyc
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# IDE
+.idea/
+*.iml
+
+# Node modules (if any)
+node_modules/
+
+# Build artifacts
+dist/
+build/

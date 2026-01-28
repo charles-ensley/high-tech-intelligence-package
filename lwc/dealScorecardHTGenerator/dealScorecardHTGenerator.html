@@ -1,0 +1,98 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_medium">
+            <lightning-button
+                variant="brand"
+                label="Compile Deal Intelligence"
+                title="Generate comprehensive deal scoring including technical fit, scalability, budget, decision velocity, and competitive analysis"
+                onclick={handleGenerate}
+                icon-name="utility:einstein"
+                class="slds-m-left_x-small"
+            ></lightning-button>
+        </div>
+    </lightning-card>
+
+    <!-- Modal -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Compile Deal Intelligence</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={isLoading}>
+                        <div class="slds-align_absolute-center" style="height: 6rem;">
+                            <lightning-spinner alternative-text="Generating deal intelligence..." size="large"></lightning-spinner>
+                        </div>
+                        <p class="slds-align_absolute-center slds-text-color_weak">
+                            Analyzing opportunity data and generating scoring intelligence...
+                        </p>
+                    </template>
+
+                    <template if:true={error}>
+                        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                            <span class="slds-assistive-text">error</span>
+                            <h2>{error}</h2>
+                        </div>
+                    </template>
+
+                    <template if:true={hasScoreData}>
+                        <div class="slds-text-body_regular slds-m-bottom_small">
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Technical Fit Analysis:</strong> Generated based on product usage, infrastructure alignment, and technical engagement
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Scalability Requirements:</strong> Analyzed from infrastructure scaling indicators and usage growth trends
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Budget Availability:</strong> Assessed from funding intelligence, deal stage, and deal size
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Decision Velocity:</strong> Calculated from stage progression, activity levels, and buying committee engagement
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Competitive Landscape:</strong> Evaluated from competitive research signals and market activity
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Evidence Narratives:</strong> Detailed explanations generated for each scoring dimension
+                            </p>
+                            <p class="slds-m-bottom_small">
+                                ✅ <strong>Win Likelihood:</strong> AI-calculated probability based on opportunity characteristics
+                            </p>
+                        </div>
+
+                        <div class="slds-box slds-box_x-small slds-theme_info slds-m-top_medium">
+                            <p class="slds-text-body_small">
+                                <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                                This scoring intelligence will be saved to the opportunity record and displayed in the Deal Scorecard HT component.
+                            </p>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        title="Close without saving"
+                        onclick={handleCloseModal}
+                        disabled={isLoading}
+                    ></lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Save to Opportunity"
+                        title="Save scoring intelligence to opportunity"
+                        onclick={handleSave}
+                        disabled={isLoading}
+                        if:true={hasScoreData}
+                        class="slds-m-left_x-small"
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

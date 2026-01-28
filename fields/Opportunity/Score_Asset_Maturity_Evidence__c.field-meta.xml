@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Asset_Maturity_Evidence__c</fullName>
+    <description>Evidence and narrative justification for the Asset Maturity score</description>
+    <externalId>false</externalId>
+    <inlineHelpText>AI-generated narrative explaining the factors contributing to the Asset Maturity &amp; Timing score</inlineHelpText>
+    <label>Asset Maturity Evidence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

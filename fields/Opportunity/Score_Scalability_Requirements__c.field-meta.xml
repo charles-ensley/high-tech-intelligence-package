@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Scalability_Requirements__c</fullName>
+    <description>Scalability requirements score (0-10) evaluating customer's infrastructure scaling needs, growth trajectory, and capacity planning requirements based on usage data and funding signals.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Scalability requirements score (0-10) evaluating customer's infrastructure scaling needs and growth trajectory.</inlineHelpText>
+    <label>Scalability Requirements Score</label>
+    <precision>2</precision>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

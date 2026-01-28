@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Decision_Velocity_Evidence__c</fullName>
+    <description>AI-generated evidence narrative explaining the decision velocity score with analysis of buying process efficiency, stakeholder engagement, and historical deal patterns.</description>
+    <externalId>false</externalId>
+    <label>Decision Velocity Evidence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

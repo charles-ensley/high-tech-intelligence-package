@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Budget_Evidence__c</fullName>
+    <description>AI-generated evidence narrative explaining the budget availability score with analysis of funding status, valuation, current spend, and financial capacity indicators.</description>
+    <externalId>false</externalId>
+    <label>Budget Availability Evidence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

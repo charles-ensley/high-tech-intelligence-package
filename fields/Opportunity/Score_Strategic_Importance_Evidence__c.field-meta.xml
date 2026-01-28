@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Strategic_Importance_Evidence__c</fullName>
+    <description>Evidence and narrative justification for the Strategic Importance score</description>
+    <externalId>false</externalId>
+    <inlineHelpText>AI-generated narrative explaining the factors contributing to the Strategic Importance score</inlineHelpText>
+    <label>Strategic Importance Evidence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

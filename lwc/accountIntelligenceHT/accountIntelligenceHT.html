@@ -1,0 +1,218 @@
+<template>
+    <div class="card-container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Agentforce Account Intelligence</h2>
+            <div class="header-icons">
+                <span class="powered-by-text">Powered By:</span>
+                <lightning-icon icon-name="standard:agent_astro" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="header-icon"></lightning-icon>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading account intelligence..." size="medium"></lightning-spinner>
+                <p class="loading-text">Loading Account Intelligence...</p>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <lightning-icon icon-name="utility:error" variant="error" size="medium"></lightning-icon>
+                <p class="error-text">Unable to load account intelligence data.</p>
+            </div>
+        </template>
+
+        <!-- No Data State -->
+        <template if:false={hasData}>
+            <template if:false={isLoading}>
+                <template if:false={error}>
+                    <div class="no-data-container">
+                        <lightning-icon icon-name="utility:info" size="medium"></lightning-icon>
+                        <p class="no-data-text">No intelligence data available yet.</p>
+                        <p class="no-data-subtext">Click "Compile Account Intelligence" to generate insights.</p>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+        <!-- Main Content -->
+        <template if:true={hasData}>
+            <!-- Score Section -->
+            <div class="score-section">
+                <div class="score-boxes">
+                    <div class="score-box">
+                        <div class="gauge-container">
+                            <div class="gauge-ring" style={gaugeStyle}>
+                                <div class="gauge-inner">
+                                    <span class="score-number">{relationshipScore}</span>
+                                    <span class="score-label">Relationship<br/>Strength</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-box">
+                        <div class="growth-indicator">
+                            <lightning-icon icon-name="utility:trend_up" size="large"></lightning-icon>
+                            <span class="growth-number">{growthPotential}</span>
+                            <span class="growth-label">Growth Potential</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Metrics -->
+            <template if:true={hasHistoricalMetrics}>
+                <div class="metrics-section">
+                    <h3 class="metrics-title">📊 Historical Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <lightning-icon icon-name="utility:money" size="small"></lightning-icon>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">{avgDealValueFormatted}</div>
+                                <div class="metric-label">Avg Deal Value</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <lightning-icon icon-name="utility:opportunity" size="small"></lightning-icon>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">{totalPipelineFormatted}</div>
+                                <div class="metric-label">Total Pipeline</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <lightning-icon icon-name="utility:success" size="small"></lightning-icon>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">{conversionRateFormatted}</div>
+                                <div class="metric-label">Conversion Rate</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <lightning-icon icon-name="utility:clock" size="small"></lightning-icon>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">{recentWinsFormatted}</div>
+                                <div class="metric-label">Recent Wins (90d)</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">{recentContactsFormatted}</div>
+                                <div class="metric-label">New Contacts (90d)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class={tabClass1} onclick={handleTab1}>Product Usage & Expansion</div>
+                <div class={tabClass2} onclick={handleTab2}>Technical Stack & Market Intel</div>
+                <div class={tabClass3} onclick={handleTab3}>Growth Strategy</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Tab 1: Product Usage & Expansion -->
+                <template if:true={isTab1}>
+                    <div class="intelligence-section">
+                        <template for:each={productUsageSections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="productUsage" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                        <template if:true={section.isExpansionOpportunities}>
+                                            <div class="expansion-action">
+                                                <lightning-button 
+                                                    variant="brand" 
+                                                    label="Create Opportunity" 
+                                                    title="Create opportunity from this expansion opportunity"
+                                                    onclick={handleCreateOpportunity}
+                                                    data-section-id={section.id}
+                                                    data-section-body={section.rawBody}
+                                                    size="small">
+                                                </lightning-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Tab 2: Technical Stack & Market Intel -->
+                <template if:true={isTab2}>
+                    <div class="intelligence-section">
+                        <template for:each={technicalStackSections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="technicalStack" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Tab 3: Growth Strategy -->
+                <template if:true={isTab3}>
+                    <div class="intelligence-section">
+                        <template for:each={growthStrategySections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="growthStrategy" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

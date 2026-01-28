@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Decision_Velocity__c</fullName>
+    <description>Decision velocity score (0-10) evaluating speed and efficiency of customer's buying process based on engagement patterns, stakeholder mapping, and historical deal velocity.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Decision velocity score (0-10) evaluating speed and efficiency of customer's buying process.</inlineHelpText>
+    <label>Decision Velocity Score</label>
+    <precision>2</precision>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_TechCrunch_News__c</fullName>
+    <description>Recent news and industry intelligence from TechCrunch and other tech publications including product launches, partnerships, competitive moves, and market positioning.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Recent news and industry intelligence from TechCrunch and other tech publications.</inlineHelpText>
+    <label>TechCrunch News &amp; Intelligence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Technical_Fit__c</fullName>
+    <description>Technical fit score (0-10) assessing alignment between customer's technical requirements and TogetherAI's capabilities based on infrastructure needs, model requirements, and API usage patterns.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Technical fit score (0-10) assessing alignment between customer's technical requirements and TogetherAI's capabilities.</inlineHelpText>
+    <label>Technical Fit Score</label>
+    <precision>2</precision>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

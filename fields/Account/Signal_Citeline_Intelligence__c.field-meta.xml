@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Citeline_Intelligence__c</fullName>
+    <description>Aggregated clinical trial data, drug pipeline status, and regulatory intelligence from Citeline. Used for Pipeline predictions and TA opportunity scoring.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Aggregated clinical trial data, drug pipeline status, and regulatory intelligence from Citeline. Used for Pipeline predictions and TA opportunity scoring.</inlineHelpText>
+    <label>Citeline Market Intelligence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,637 @@
+<template>
+    <!-- Error State -->
+    <template if:true={error}>
+        <div class="card-container">
+            <div class="header">
+                <h2>Agentforce Deal Intelligence</h2>
+                <div class="powered-by">
+                    <span class="powered-by-text">Powered By:</span>
+                    <lightning-icon icon-name="standard:agent_astro" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                </div>
+            </div>
+            <div class="slds-p-around_medium">
+                <div class="slds-text-align_center slds-text-color_error">
+                    <lightning-icon icon-name="utility:error" variant="error" size="large"></lightning-icon>
+                    <p class="slds-m-top_small">Unable to load scoring data. Please refresh the page or contact your administrator.</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Loading State -->
+    <template if:true={isLoading}>
+        <div class="card-container">
+            <div class="header">
+                <h2>Agentforce Deal Intelligence</h2>
+                <div class="powered-by">
+                    <span class="powered-by-text">Powered By:</span>
+                    <lightning-icon icon-name="standard:agent_astro" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                </div>
+            </div>
+            <div class="slds-align_absolute-center" style="height: 200px;">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={score}>
+        <div class="card-container">
+            <div class="header">
+                <h2>Agentforce Deal Intelligence</h2>
+                <div class="powered-by">
+                    <span class="powered-by-text">Powered By:</span>
+                    <lightning-icon icon-name="standard:agent_astro" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                    <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="powered-icon"></lightning-icon>
+                </div>
+            </div>
+
+            <template if:true={hasScoresGenerated}>
+                <div class="score-section">
+                    <div class="score-boxes">
+                        <div class="gauge-container">
+                            <div class="gauge-ring" style={gaugeStyle}>
+                                <div class="gauge-inner">
+                                    <span class="score-number">{displayScore}</span>
+                                    <span class="score-label">Deal Viability</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="win-gauge-ring" style={winLikelihoodGaugeStyle}>
+                                <div class="gauge-inner">
+                                    <span class="score-number">{winLikelihoodFormatted}</span>
+                                    <span class="score-label">Win Likelihood</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:false={hasScoresGenerated}>
+                <div class="no-scores-section">
+                    <div class="no-scores-content">
+                        <lightning-icon icon-name="utility:info" size="large" class="no-scores-icon"></lightning-icon>
+                        <h3 class="no-scores-title">Deal Intelligence Not Yet Generated</h3>
+                        <p class="no-scores-message">
+                            Click the "Compile Deal Intelligence" button above to generate comprehensive scoring analysis 
+                            including technical fit, scalability, budget availability, decision velocity, and competitive landscape assessments.
+                        </p>
+                    </div>
+                </div>
+            </template>
+
+        <div class="tabs">
+            <div class={tabClass1} onclick={handleTab1}>Scoring Evidence</div>
+            <div class={tabClass2} onclick={handleTab2}>Market Signals</div>
+            <div class={tabClass3} onclick={handleTab3}>Client Intel</div>
+            <div class={tabClass4} onclick={handleTab4}>Action Plan</div>
+        </div>
+
+        <div class="content-area">
+            
+            <!-- Tab 1: Scoring Evidence -->
+            <template if:true={isTab1}>
+                <template if:true={hasScoresGenerated}>
+                    <div class="slds-text-heading_small slds-m-bottom_small">Deal Viability Dimensions</div>
+                    
+                    <template for:each={scoringDimensions} for:item="dimension">
+                        <div key={dimension.key} class="evidence-section" data-dimension={dimension.key}>
+                            <div class="evidence-header" data-key={dimension.key} onclick={toggleEvidence}>
+                                <div class="evidence-title-row">
+                                    <div class="evidence-title">
+                                        <lightning-icon 
+                                            icon-name={dimension.icon} 
+                                            size="x-small" 
+                                            class="dimension-icon">
+                                        </lightning-icon>
+                                        {dimension.label}
+                                    </div>
+                                    <div class="evidence-score">{dimension.score}</div>
+                                </div>
+                                <template if:true={dimension.hasEvidence}>
+                                    <lightning-icon 
+                                        icon-name="utility:chevrondown" 
+                                        size="x-small" 
+                                        class="expand-icon">
+                                    </lightning-icon>
+                                </template>
+                                <template if:false={dimension.hasEvidence}>
+                                    <span class="no-evidence-label">No evidence generated</span>
+                                </template>
+                            </div>
+                        
+                        <template if:true={dimension.hasEvidence}>
+                            <div class="evidence-content" data-expanded={dimension.isExpanded}>
+                                <div class="evidence-body">
+                                    <template if:true={dimension.parsedEvidence.sections}>
+                                        <template for:each={dimension.parsedEvidence.sections} for:item="section">
+                                            <div key={section.key}>
+                                                <div class="evidence-section-header">{section.title}</div>
+                                                <template if:true={section.content}>
+                                                    <template if:true={section.isFormatted}>
+                                                        <template for:each={section.content} for:item="line">
+                                                            <template if:true={line.isHeader}>
+                                                                <div key={line.key} class="evidence-line-header">{line.text}</div>
+                                                            </template>
+                                                            <template if:true={line.isBullet}>
+                                                                <div key={line.key} class="evidence-line-bullet">{line.text}</div>
+                                                            </template>
+                                                            <template if:true={line.isNumbered}>
+                                                                <div key={line.key} class="evidence-line-numbered">{line.text}</div>
+                                                            </template>
+                                                            <template if:true={line.isParagraph}>
+                                                                <div key={line.key} class="evidence-line-paragraph">{line.text}</div>
+                                                            </template>
+                                                            <template if:true={line.isBlank}>
+                                                                <div key={line.key} class="evidence-line-blank"></div>
+                                                            </template>
+                                                        </template>
+                                                    </template>
+                                                    <template if:false={section.isFormatted}>
+                                                        <div class="evidence-paragraph">{section.content}</div>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={dimension.parsedEvidence.sections}>
+                                        <!-- Fallback: show raw evidence if parsing didn't create sections -->
+                                        <div class="evidence-paragraph">{dimension.evidence}</div>
+                                    </template>
+                                    
+                                    <template if:true={dimension.parsedEvidence.sources}>
+                                        <template if:true={dimension.parsedEvidence.sources.length}>
+                                            <div class="evidence-sources">
+                                                <div class="evidence-sources-title">Sources</div>
+                                                <template for:each={dimension.parsedEvidence.sources} for:item="source">
+                                                    <a key={source.key} href="#" class="evidence-source-item" onclick={handleSourceClick}>
+                                                        <lightning-icon 
+                                                            icon-name={source.icon} 
+                                                            size="xx-small" 
+                                                            class="evidence-source-icon">
+                                                        </lightning-icon>
+                                                        <span class="evidence-source-text">{source.text}</span>
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                </template>
+                <template if:false={hasScoresGenerated}>
+                    <div class="no-scores-tab-content">
+                        <div class="no-scores-content">
+                            <lightning-icon icon-name="utility:info" size="large" class="no-scores-icon"></lightning-icon>
+                            <h3 class="no-scores-title">Scoring Evidence Not Available</h3>
+                            <p class="no-scores-message">
+                                Generate deal intelligence to view scoring evidence for each dimension.
+                            </p>
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Composite Viability Summary -->
+                <template if:true={hasScoresGenerated}>
+                    <template if:true={score.evidence.compositeEvidence}>
+                    <div class="composite-section">
+                        <div class="evidence-header" data-key="composite" onclick={toggleEvidence}>
+                            <div class="evidence-title-row">
+                                <div class="evidence-title composite-title">
+                                    <lightning-icon icon-name="utility:summary" size="x-small" class="dimension-icon"></lightning-icon>
+                                    Overall Viability Assessment
+                                </div>
+                                <div class="evidence-score composite-score">{displayScore}</div>
+                            </div>
+                            <lightning-icon 
+                                icon-name="utility:chevrondown" 
+                                size="x-small" 
+                                class="expand-icon">
+                            </lightning-icon>
+                        </div>
+                        <div class="evidence-content" data-expanded={compositeExpanded}>
+                            <div class="evidence-body">
+                                <template for:each={compositeParsedEvidence.sections} for:item="section">
+                                    <div key={section.key}>
+                                        <div class="evidence-section-header">{section.title}</div>
+                                        <template if:true={section.content}>
+                                            <template if:true={section.isFormatted}>
+                                                <template for:each={section.content} for:item="line">
+                                                    <template if:true={line.isHeader}>
+                                                        <div key={line.key} class="evidence-line-header">{line.text}</div>
+                                                    </template>
+                                                    <template if:true={line.isBullet}>
+                                                        <div key={line.key} class="evidence-line-bullet">{line.text}</div>
+                                                    </template>
+                                                    <template if:true={line.isNumbered}>
+                                                        <div key={line.key} class="evidence-line-numbered">{line.text}</div>
+                                                    </template>
+                                                    <template if:true={line.isParagraph}>
+                                                        <div key={line.key} class="evidence-line-paragraph">{line.text}</div>
+                                                    </template>
+                                                    <template if:true={line.isBlank}>
+                                                        <div key={line.key} class="evidence-line-blank"></div>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                            <template if:false={section.isFormatted}>
+                                                <div class="evidence-paragraph">{section.content}</div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                                
+                                <template if:true={compositeParsedEvidence.sources}>
+                                    <div class="evidence-sources">
+                                        <div class="evidence-sources-title">Sources</div>
+                                        <template for:each={compositeParsedEvidence.sources} for:item="source">
+                                            <a key={source.key} href="#" class="evidence-source-item" onclick={handleSourceClick}>
+                                                <lightning-icon 
+                                                    icon-name={source.icon} 
+                                                    size="xx-small" 
+                                                    class="evidence-source-icon">
+                                                </lightning-icon>
+                                                <span class="evidence-source-text">{source.text}</span>
+                                            </a>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                    </template>
+                </template>
+            </template>
+
+            <!-- Tab 2: Market Signals -->
+            <template if:true={isTab2}>
+                <div class="slds-text-heading_small slds-m-bottom_small">Market Signals & Intelligence</div>
+                <template for:each={marketSignals} for:item="sig">
+                    <div key={sig.message} class="signal">
+                        <div class="signal-icon">
+                            <lightning-icon icon-name={sig.icon} size="x-small"></lightning-icon>
+                        </div>
+                        <div class="signal-content">
+                            <div class="signal-source">{sig.source}</div>
+                            <div class="signal-msg">{sig.message}</div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Tab 3: Client Intel -->
+            <!-- Tab 3: Client Intel -->
+            <template if:true={isTab3}>
+                <div class="intel-grid">
+                    <div class="intel-box">
+                        <div class="intel-value">{score.clientIntel.linkedInConnections}</div>
+                        <div class="intel-label">LinkedIn Connections</div>
+                    </div>
+                    <div class="intel-box">
+                        <div class="intel-value">{score.clientIntel.zoomInfoCompleteness}%</div>
+                        <div class="intel-label">Buying Committee</div>
+                    </div>
+                </div>
+                
+                <!-- Known Key Roles Section -->
+                <template if:true={hasKnownContacts}>
+                    <div class="slds-m-bottom_medium slds-m-top_medium">
+                        <div class="slds-text-heading_small slds-m-bottom_small">
+                            <strong>Known Key Roles (Opportunity Contacts):</strong>
+                        </div>
+                        <div class="known-contacts-grid">
+                            <template for:each={score.clientIntel.knownContacts} for:item="contact">
+                                <div key={contact.name} class="contact-card">
+                                    <div class="contact-header">
+                                        <lightning-icon icon-name="standard:contact" size="small" class="contact-icon"></lightning-icon>
+                                        <div class="contact-info">
+                                            <div class="contact-name">
+                                                {contact.name}
+                                                <template if:true={contact.isPrimary}>
+                                                    <lightning-badge label="Primary" class="slds-m-left_xx-small"></lightning-badge>
+                                                </template>
+                                            </div>
+                                            <div class="contact-title">{contact.title}</div>
+                                            <div class="contact-role">{contact.role}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Missing Key Roles Section -->
+                <template if:true={hasMissingRoles}>
+                    <div class="slds-text-body_small slds-text-color_error slds-m-bottom_medium">
+                        <strong>Missing Key Roles (ZoomInfo):</strong>
+                        <ul class="slds-list_dotted">
+                            <template for:each={score.clientIntel.missingRoles} for:item="role">
+                                <li key={role}>{role}</li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+
+                <div class="signal">
+                    <div class="signal-content">
+                        <div class="signal-source">Recent News (SEC/AlphaSense)</div>
+                        <div class="signal-msg">{score.clientIntel.recentNews}</div>
+                    </div>
+                </div>
+                
+                <!-- Win Likelihood Analysis -->
+                <template if:true={hasWinLikelihoodEvidence}>
+                    <div class="win-likelihood-section">
+                        <div class="win-likelihood-header">
+                            <lightning-icon icon-name="utility:target" size="small" class="win-likelihood-icon"></lightning-icon>
+                            <h3 class="win-likelihood-title">Win Likelihood Analysis ({winLikelihoodFormatted}/10)</h3>
+                        </div>
+                        
+                        <template for:each={winLikelihoodParsed.sections} for:item="section">
+                            <div key={section.key} class="win-section">
+                                <div class="win-section-title">{section.title}</div>
+                                <template if:true={section.isFormatted}>
+                                    <template for:each={section.content} for:item="line">
+                                        <template if:true={line.isHeader}>
+                                            <div key={line.key} class="evidence-line-header">{line.text}</div>
+                                        </template>
+                                        <template if:true={line.isBullet}>
+                                            <div key={line.key} class="evidence-line-bullet">{line.text}</div>
+                                        </template>
+                                        <template if:true={line.isNumbered}>
+                                            <div key={line.key} class="evidence-line-numbered">{line.text}</div>
+                                        </template>
+                                        <template if:true={line.isParagraph}>
+                                            <div key={line.key} class="evidence-line-paragraph">{line.text}</div>
+                                        </template>
+                                        <template if:true={line.isBlank}>
+                                            <div key={line.key} class="evidence-line-blank"></div>
+                                        </template>
+                                    </template>
+                                </template>
+                                <template if:false={section.isFormatted}>
+                                    <div class="win-section-content">{section.content}</div>
+                                </template>
+                            </div>
+                        </template>
+                        
+                        <template if:true={winLikelihoodParsed.sources.length}>
+                            <div class="win-sources">
+                                <div class="win-sources-title">Data Sources:</div>
+                                <template for:each={winLikelihoodParsed.sources} for:item="source">
+                                    <div key={source.key} class="win-source-item">
+                                        <lightning-icon icon-name={source.icon} size="xx-small"></lightning-icon>
+                                        <span>{source.text}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Tab 4: Action Plan -->
+            <template if:true={isTab4}>
+                <template if:true={hasActionPlan}>
+                    <div class="action-plan-container">
+                        <div class="action-plan-title">
+                            <lightning-icon icon-name="utility:steps" size="x-small"></lightning-icon>
+                            Recommended Action Plan
+                        </div>
+                        
+                        <!-- Immediate Actions Accordion -->
+                        <template if:true={hasImmediateActions}>
+                            <div class="action-plan-accordion">
+                                <div class="action-plan-accordion-header" data-key="action-immediate" onclick={toggleActionSection}>
+                                    <div class="action-plan-accordion-title">
+                                        <lightning-icon icon-name="utility:clock" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                                        <span>IMMEDIATE ACTIONS</span>
+                                        <span class="action-plan-timeframe">(Next 7 Days)</span>
+                                    </div>
+                                    <div class="action-plan-count">{immediateActions.length} actions</div>
+                                    <lightning-icon 
+                                        icon-name={immediateExpandIcon} 
+                                        size="x-small" 
+                                        class="action-plan-expand-icon">
+                                    </lightning-icon>
+                                </div>
+                                <div class="action-plan-accordion-content" data-expanded={immediateExpandedString}>
+                                    <div class="action-plan-steps">
+                                        <template for:each={immediateActions} for:item="step">
+                                            <div key={step.key} class="action-step">
+                                                <div class="step-number">{step.number}</div>
+                                                <div class="step-content">
+                                                    <template if:true={step.phase}>
+                                                        <div class="step-phase">{step.phase}</div>
+                                                    </template>
+                                                    <div class="step-description">{step.description}</div>
+                                                </div>
+                                                <div class="step-action">
+                                                    <template if:true={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="success" 
+                                                            label="Completed" 
+                                                            title="Task has been created"
+                                                            disabled
+                                                            data-step-key={step.key}
+                                                            size="small"
+                                                            class="completed-button">
+                                                        </lightning-button>
+                                                    </template>
+                                                    <template if:false={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="brand" 
+                                                            label="Complete" 
+                                                            title="Create completed task for this action"
+                                                            onclick={handleCompleteAction}
+                                                            data-step-key={step.key}
+                                                            data-timeperiod="IMMEDIATE"
+                                                            size="small">
+                                                        </lightning-button>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Near-Term Actions Accordion -->
+                        <template if:true={hasNearTermActions}>
+                            <div class="action-plan-accordion">
+                                <div class="action-plan-accordion-header" data-key="action-nearterm" onclick={toggleActionSection}>
+                                    <div class="action-plan-accordion-title">
+                                        <lightning-icon icon-name="utility:calendar" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                                        <span>NEAR-TERM ACTIONS</span>
+                                        <span class="action-plan-timeframe">(Next 30 Days)</span>
+                                    </div>
+                                    <div class="action-plan-count">{nearTermActions.length} actions</div>
+                                    <lightning-icon 
+                                        icon-name={nearTermExpandIcon} 
+                                        size="x-small" 
+                                        class="action-plan-expand-icon">
+                                    </lightning-icon>
+                                </div>
+                                <div class="action-plan-accordion-content" data-expanded={nearTermExpandedString}>
+                                    <div class="action-plan-steps">
+                                        <template for:each={nearTermActions} for:item="step">
+                                            <div key={step.key} class="action-step">
+                                                <div class="step-number">{step.number}</div>
+                                                <div class="step-content">
+                                                    <template if:true={step.phase}>
+                                                        <div class="step-phase">{step.phase}</div>
+                                                    </template>
+                                                    <div class="step-description">{step.description}</div>
+                                                </div>
+                                                <div class="step-action">
+                                                    <template if:true={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="success" 
+                                                            label="Completed" 
+                                                            title="Task has been created"
+                                                            disabled
+                                                            data-step-key={step.key}
+                                                            size="small"
+                                                            class="completed-button">
+                                                        </lightning-button>
+                                                    </template>
+                                                    <template if:false={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="brand" 
+                                                            label="Complete" 
+                                                            title="Create completed task for this action"
+                                                            onclick={handleCompleteAction}
+                                                            data-step-key={step.key}
+                                                            data-timeperiod="NEAR-TERM"
+                                                            size="small">
+                                                        </lightning-button>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Long-Term Actions Accordion -->
+                        <template if:true={hasLongTermActions}>
+                            <div class="action-plan-accordion">
+                                <div class="action-plan-accordion-header" data-key="action-longterm" onclick={toggleActionSection}>
+                                    <div class="action-plan-accordion-title">
+                                        <lightning-icon icon-name="utility:date_time" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                                        <span>LONG-TERM ACTIONS</span>
+                                        <span class="action-plan-timeframe">(Next 90 Days)</span>
+                                    </div>
+                                    <div class="action-plan-count">{longTermActions.length} actions</div>
+                                    <lightning-icon 
+                                        icon-name={longTermExpandIcon} 
+                                        size="x-small" 
+                                        class="action-plan-expand-icon">
+                                    </lightning-icon>
+                                </div>
+                                <div class="action-plan-accordion-content" data-expanded={longTermExpandedString}>
+                                    <div class="action-plan-steps">
+                                        <template for:each={longTermActions} for:item="step">
+                                            <div key={step.key} class="action-step">
+                                                <div class="step-number">{step.number}</div>
+                                                <div class="step-content">
+                                                    <template if:true={step.phase}>
+                                                        <div class="step-phase">{step.phase}</div>
+                                                    </template>
+                                                    <div class="step-description">{step.description}</div>
+                                                </div>
+                                                <div class="step-action">
+                                                    <template if:true={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="success" 
+                                                            label="Completed" 
+                                                            title="Task has been created"
+                                                            disabled
+                                                            data-step-key={step.key}
+                                                            size="small"
+                                                            class="completed-button">
+                                                        </lightning-button>
+                                                    </template>
+                                                    <template if:false={step.isCompleted}>
+                                                        <lightning-button 
+                                                            variant="brand" 
+                                                            label="Complete" 
+                                                            title="Create completed task for this action"
+                                                            onclick={handleCompleteAction}
+                                                            data-step-key={step.key}
+                                                            data-timeperiod="LONG-TERM"
+                                                            size="small">
+                                                        </lightning-button>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Fallback: show all steps if not grouped by time period -->
+                        <template if:false={hasImmediateActions}>
+                            <div class="action-plan-steps">
+                                <template for:each={actionPlanSteps} for:item="step">
+                                    <div key={step.key} class="action-step">
+                                        <div class="step-number">{step.number}</div>
+                                        <div class="step-content">
+                                            <template if:true={step.phase}>
+                                                <div class="step-phase">{step.phase}</div>
+                                            </template>
+                                            <div class="step-description">{step.description}</div>
+                                        </div>
+                                        <div class="step-action">
+                                            <template if:true={step.isCompleted}>
+                                                <lightning-button 
+                                                    variant="success" 
+                                                    label="Completed" 
+                                                    title="Task has been created"
+                                                    disabled
+                                                    data-step-key={step.key}
+                                                    size="small"
+                                                    class="completed-button">
+                                                </lightning-button>
+                                            </template>
+                                            <template if:false={step.isCompleted}>
+                                                <lightning-button 
+                                                    variant="brand" 
+                                                    label="Complete" 
+                                                    title="Create completed task for this action"
+                                                    onclick={handleCompleteAction}
+                                                    data-step-key={step.key}
+                                                    data-timeperiod="GENERAL"
+                                                    size="small">
+                                                </lightning-button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <lightning-button variant="brand" label="Draft Outreach Email" onclick={handleDraftEmail}></lightning-button>
+                </div>
+            </template>
+
+        </div>
+        </div>
+    </template>
+</template>
+

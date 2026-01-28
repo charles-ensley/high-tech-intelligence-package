@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Intelligence_Relationship_Score__c</fullName>
+    <description>AI-calculated relationship strength score (0-10) based on contacts, activities, opportunity history, and engagement signals.</description>
+    <externalId>false</externalId>
+    <label>Relationship Strength Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

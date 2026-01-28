@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Product_Usage_Correlation__c</fullName>
+    <description>Product usage correlation data from Snowflake showing API call patterns, feature usage, and infrastructure metrics around the time of case creation. Helps identify root causes and usage patterns.</description>
+    <externalId>false</externalId>
+    <label>Product Usage Correlation</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

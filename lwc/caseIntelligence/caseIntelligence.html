@@ -1,0 +1,166 @@
+<template>
+    <div class="card-container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Agentforce Case Intelligence</h2>
+            <div class="header-icons">
+                <span class="powered-by-text">Powered By:</span>
+                <lightning-icon icon-name="standard:agent_astro" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="header-icon"></lightning-icon>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading case intelligence..." size="medium"></lightning-spinner>
+                <p class="loading-text">Loading Case Intelligence...</p>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <lightning-icon icon-name="utility:error" variant="error" size="medium"></lightning-icon>
+                <p class="error-text">Unable to load case intelligence data.</p>
+            </div>
+        </template>
+
+        <!-- No Data State -->
+        <template if:false={hasData}>
+            <template if:false={isLoading}>
+                <template if:false={error}>
+                    <div class="no-data-container">
+                        <lightning-icon icon-name="utility:info" size="medium"></lightning-icon>
+                        <p class="no-data-text">No intelligence data available yet.</p>
+                        <p class="no-data-subtext">Click "Generate Case Intelligence" to analyze this case.</p>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+        <!-- Main Content -->
+        <template if:true={hasData}>
+            <!-- Score Section -->
+            <div class="score-section">
+                <div class="score-boxes">
+                    <div class="score-box">
+                        <div class="gauge-container">
+                            <div class="gauge-ring" style={gaugeStyle}>
+                                <div class="gauge-inner">
+                                    <span class="score-number">{caseIntelligenceScore}</span>
+                                    <span class="score-label">Case<br/>Intelligence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-info-box">
+                        <div class="case-info-item">
+                            <lightning-icon icon-name="utility:priority" size="small"></lightning-icon>
+                            <span class="case-info-label">Priority:</span>
+                            <span class="case-info-value">{caseData.fields.Priority.value}</span>
+                        </div>
+                        <div class="case-info-item">
+                            <lightning-icon icon-name="utility:status" size="small"></lightning-icon>
+                            <span class="case-info-label">Status:</span>
+                            <span class="case-info-value">{caseData.fields.Status.value}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Usage Correlation -->
+            <template if:true={productUsageCorrelation}>
+                <div class="usage-correlation-section">
+                    <h3 class="section-title">📊 Product Usage Correlation</h3>
+                    <div class="usage-content">
+                        <lightning-formatted-text value={productUsageCorrelation}></lightning-formatted-text>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class={tabClass1} onclick={handleTab1}>Severity Analysis</div>
+                <div class={tabClass2} onclick={handleTab2}>Customer Health</div>
+                <div class={tabClass3} onclick={handleTab3}>Resolution Plan</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Tab 1: Severity Analysis -->
+                <template if:true={isTab1}>
+                    <div class="intelligence-section">
+                        <template for:each={severitySections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="severity" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Tab 2: Customer Health -->
+                <template if:true={isTab2}>
+                    <div class="intelligence-section">
+                        <template for:each={customerHealthSections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="customerHealth" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Tab 3: Resolution Plan -->
+                <template if:true={isTab3}>
+                    <div class="intelligence-section">
+                        <template for:each={resolutionPlanSections} for:item="section">
+                            <div key={section.id} class="intelligence-card">
+                                <div class="intelligence-header" data-id={section.id} data-tab="resolutionPlan" onclick={toggleSection}>
+                                    <span class="intelligence-title">{section.header}</span>
+                                    <template if:true={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+                                    </template>
+                                    <template if:false={section.isExpanded}>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                                <template if:true={section.isExpanded}>
+                                    <div class="intelligence-body">
+                                        <lightning-formatted-rich-text value={section.body}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

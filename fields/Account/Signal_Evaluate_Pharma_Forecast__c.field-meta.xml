@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Evaluate_Pharma_Forecast__c</fullName>
+    <description>Projected peak sales revenue for key assets. Used for Market Opportunity Scoring.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Projected peak sales revenue for key assets. Used for Market Opportunity Scoring.</inlineHelpText>
+    <label>Evaluate Pharma Forecast</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

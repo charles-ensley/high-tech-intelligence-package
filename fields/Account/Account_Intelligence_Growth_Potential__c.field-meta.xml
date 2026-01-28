@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Intelligence_Growth_Potential__c</fullName>
+    <description>AI-calculated growth potential score (0-10) based on account revenue, pipeline maturity, market signals, and whitespace analysis.</description>
+    <externalId>false</externalId>
+    <label>Growth Potential Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

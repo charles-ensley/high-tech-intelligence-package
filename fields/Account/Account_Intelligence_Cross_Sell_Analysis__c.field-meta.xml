@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Intelligence_Cross_Sell_Analysis__c</fullName>
+    <description>AI-generated cross-sell and upsell analysis with recommended service lines and justification based on account characteristics and signals.</description>
+    <externalId>false</externalId>
+    <label>Cross-Sell/Upsell Analysis</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

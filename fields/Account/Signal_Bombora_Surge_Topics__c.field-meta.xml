@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Bombora_Surge_Topics__c</fullName>
+    <description>List of topics where the account is showing active research behavior (e.g., 'HEOR', 'Real World Evidence').</description>
+    <externalId>false</externalId>
+    <inlineHelpText>List of topics where the account is showing active research behavior (e.g., 'HEOR', 'Real World Evidence').</inlineHelpText>
+    <label>Bombora Intent Topics</label>
+    <length>5000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

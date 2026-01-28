@@ -1,0 +1,214 @@
+<template>
+    <div class="tableau-container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Account Intelligence Signals</h2>
+            <div class="header-icons">
+                <span class="powered-by-text">Powered By:</span>
+                <lightning-icon icon-name="standard:tableau" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:data_cloud" variant="inverse" size="small" class="header-icon"></lightning-icon>
+                <lightning-icon icon-name="standard:mulesoft" variant="inverse" size="small" class="header-icon"></lightning-icon>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading visualizations..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <lightning-icon icon-name="utility:error" variant="error" size="medium"></lightning-icon>
+                <p>Unable to load visualization data.</p>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:true={hasData}>
+            <div class="content-area">
+            <!-- Metric Cards Row -->
+            <div class="metrics-row">
+                <template for:each={visualizationData.metricCards} for:item="card">
+                    <div key={card.title} class="metric-card">
+                        <div class="metric-header">
+                            <template if:true={card.showIcon}>
+                                <lightning-icon icon-name={card.icon} size="small" class="metric-icon"></lightning-icon>
+                            </template>
+                            <span class="metric-title">{card.title}</span>
+                        </div>
+                        <div class="metric-value">{card.value}</div>
+                        <div class="metric-change">
+                            <template if:true={card.isUp}>
+                                <lightning-icon 
+                                    icon-name="utility:trending" 
+                                    size="xx-small"
+                                    class="trend-up">
+                                </lightning-icon>
+                                <span class="change-up">{card.change}</span>
+                            </template>
+                            <template if:false={card.isUp}>
+                                <lightning-icon 
+                                    icon-name="utility:down" 
+                                    size="xx-small"
+                                    class="trend-down">
+                                </lightning-icon>
+                                <span class="change-down">{card.change}</span>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Snowflake Usage Chart -->
+                <div class="chart-container chart-snowflake">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Snowflake Query Volume</h3>
+                        <div class="chart-subtitle">Last 6 Months</div>
+                    </div>
+                    <div class="chart-body">
+                        <svg class="line-chart" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet">
+                            <polyline 
+                                class="line-path line-snowflake"
+                                points={snowflakeLinePath}>
+                            </polyline>
+                            <template for:each={snowflakeChartData} for:item="dataPoint">
+                                <g key={dataPoint.dateLabel} class="point-group">
+                                    <circle 
+                                        class="data-point point-snowflake"
+                                        cx={dataPoint.x}
+                                        cy={dataPoint.y}
+                                        r="4">
+                                    </circle>
+                                    <text 
+                                        class="bar-label"
+                                        x={dataPoint.x}
+                                        y="240"
+                                        text-anchor="middle">{dataPoint.dateLabel}</text>
+                                    <text 
+                                        class="bar-value"
+                                        x={dataPoint.x}
+                                        y={dataPoint.textY}
+                                        text-anchor="middle">{dataPoint.label}</text>
+                                </g>
+                            </template>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- API Calls Chart -->
+                <div class="chart-container chart-api">
+                    <div class="chart-header">
+                        <h3 class="chart-title">API Call Volume</h3>
+                        <div class="chart-subtitle">Last 6 Months</div>
+                    </div>
+                    <div class="chart-body">
+                        <svg class="line-chart" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet">
+                            <polyline 
+                                class="line-path line-api"
+                                points={apiLinePath}>
+                            </polyline>
+                            <template for:each={apiChartData} for:item="dataPoint">
+                                <g key={dataPoint.dateLabel} class="point-group">
+                                    <circle 
+                                        class="data-point point-api"
+                                        cx={dataPoint.x}
+                                        cy={dataPoint.y}
+                                        r="4">
+                                    </circle>
+                                    <text 
+                                        class="bar-label"
+                                        x={dataPoint.x}
+                                        y="240"
+                                        text-anchor="middle">{dataPoint.dateLabel}</text>
+                                    <text 
+                                        class="bar-value"
+                                        x={dataPoint.x}
+                                        y={dataPoint.textY}
+                                        text-anchor="middle">{dataPoint.label}</text>
+                                </g>
+                            </template>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- AWS Costs Chart -->
+                <div class="chart-container chart-aws">
+                    <div class="chart-header">
+                        <h3 class="chart-title">AWS Infrastructure Costs</h3>
+                        <div class="chart-subtitle">Last 6 Months</div>
+                    </div>
+                    <div class="chart-body">
+                        <svg class="line-chart" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet">
+                            <polyline 
+                                class="line-path line-aws"
+                                points={awsLinePath}>
+                            </polyline>
+                            <template for:each={awsChartData} for:item="dataPoint">
+                                <g key={dataPoint.dateLabel} class="point-group">
+                                    <circle 
+                                        class="data-point point-aws"
+                                        cx={dataPoint.x}
+                                        cy={dataPoint.y}
+                                        r="4">
+                                    </circle>
+                                    <text 
+                                        class="bar-label"
+                                        x={dataPoint.x}
+                                        y="240"
+                                        text-anchor="middle">{dataPoint.dateLabel}</text>
+                                    <text 
+                                        class="bar-value"
+                                        x={dataPoint.x}
+                                        y={dataPoint.textY}
+                                        text-anchor="middle">{dataPoint.label}</text>
+                                </g>
+                            </template>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- GitHub Activity Chart -->
+                <div class="chart-container chart-github">
+                    <div class="chart-header">
+                        <h3 class="chart-title">GitHub Activity</h3>
+                        <div class="chart-subtitle">Last 6 Months</div>
+                    </div>
+                    <div class="chart-body">
+                        <svg class="line-chart" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet">
+                            <polyline 
+                                class="line-path line-github"
+                                points={linePath}>
+                            </polyline>
+                            <template for:each={githubChartData} for:item="dataPoint">
+                                <g key={dataPoint.dateLabel} class="point-group">
+                                    <circle 
+                                        class="data-point point-github"
+                                        cx={dataPoint.x}
+                                        cy={dataPoint.y}
+                                        r="4">
+                                    </circle>
+                                    <text 
+                                        class="bar-label"
+                                        x={dataPoint.x}
+                                        y="240"
+                                        text-anchor="middle">{dataPoint.dateLabel}</text>
+                                    <text 
+                                        class="bar-value"
+                                        x={dataPoint.x}
+                                        y={dataPoint.textY}
+                                        text-anchor="middle">{dataPoint.label}</text>
+                                </g>
+                            </template>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </template>
+    </div>
+</template>

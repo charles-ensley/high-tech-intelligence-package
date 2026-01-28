@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Snowflake_Usage__c</fullName>
+    <description>Product usage data from Snowflake data warehouse including API call volumes, model inference counts, GPU hours consumed, and feature adoption metrics.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Product usage data from Snowflake data warehouse including API call volumes, model inference counts, GPU hours consumed, and feature adoption metrics.</inlineHelpText>
+    <label>Snowflake Product Usage Data</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

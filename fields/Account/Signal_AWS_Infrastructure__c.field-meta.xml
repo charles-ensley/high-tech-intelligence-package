@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_AWS_Infrastructure__c</fullName>
+    <description>Cloud infrastructure usage data from AWS including compute costs, storage utilization, and scaling patterns. Used to assess infrastructure needs and expansion opportunities.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Cloud infrastructure usage data from AWS including compute costs, storage utilization, and scaling patterns.</inlineHelpText>
+    <label>AWS Infrastructure Metrics</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

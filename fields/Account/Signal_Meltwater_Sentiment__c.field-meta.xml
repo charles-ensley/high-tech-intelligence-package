@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Meltwater_Sentiment__c</fullName>
+    <description>Current sentiment analysis score (e.g., 'Positive', 'Negative', 'Neutral') and key topic drivers.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Current sentiment analysis score (e.g., 'Positive', 'Negative', 'Neutral') and key topic drivers.</inlineHelpText>
+    <label>Meltwater Brand Sentiment</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

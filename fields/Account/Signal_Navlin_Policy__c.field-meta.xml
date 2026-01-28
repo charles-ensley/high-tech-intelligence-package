@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Navlin_Policy__c</fullName>
+    <description>Intelligence on policy and market access changes. Used for Policy Impact Scoring.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Intelligence on policy and market access changes. Used for Policy Impact Scoring.</inlineHelpText>
+    <label>Navlin Policy Intelligence</label>
+    <length>10000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

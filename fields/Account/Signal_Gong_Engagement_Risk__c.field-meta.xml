@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Signal_Gong_Engagement_Risk__c</fullName>
+    <description>AI-derived risk score (0-100) based on sentiment analysis of recent calls.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>AI-derived risk score (0-100) based on sentiment analysis of recent calls.</inlineHelpText>
+    <label>Gong Engagement Risk Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

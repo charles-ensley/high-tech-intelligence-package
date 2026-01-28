@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Budget_Availability__c</fullName>
+    <description>Budget availability score (0-10) assessing customer's financial capacity based on funding rounds, valuation, current spend, and growth stage indicators from Crunchbase and usage data.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Budget availability score (0-10) assessing customer's financial capacity based on funding and usage data.</inlineHelpText>
+    <label>Budget Availability Score</label>
+    <precision>2</precision>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

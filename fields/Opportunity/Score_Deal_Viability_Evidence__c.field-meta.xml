@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Score_Deal_Viability_Evidence__c</fullName>
+    <description>AI-generated comprehensive evidence narrative explaining the overall deal viability score with synthesis of all dimension analyses and strategic recommendations.</description>
+    <externalId>false</externalId>
+    <label>Deal Viability Evidence</label>
+    <length>32000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>
